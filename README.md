@@ -62,7 +62,7 @@ Ouvrez un terminal et lancez :
 
 ```bash
 cd backend
-mvnw.cmd spring-boot:run
+.\mvnw.cmd spring-boot:run
 ```
 
 Attendez de voir un message similaire à :
@@ -85,6 +85,165 @@ Le navigateur devrait s'ouvrir automatiquement sur **http://localhost:3000**
 
 Si ce n'est pas le cas, ouvrez manuellement http://localhost:3000 dans votre navigateur.
 
+## Gestion des branches Git
+
+### Initialiser Git (si ce n'est pas déjà fait)
+
+Si le projet n'est pas encore un repository Git :
+
+```bash
+# Initialiser Git dans le projet
+git init
+
+# Créer le premier commit
+git add .
+git commit -m "Initial commit"
+
+# (Optionnel) Lier à un repository distant
+git remote add origin <url-du-repository>
+git push -u origin main
+```
+
+### Stratégie de branches recommandée
+
+Voici une stratégie Git Flow simplifiée pour ce projet :
+
+```
+main (ou master)    → Production, code stable
+├── develop         → Développement, intégration des features
+    ├── feature/nom-feature    → Nouvelles fonctionnalités
+    ├── bugfix/nom-bug         → Corrections de bugs
+    └── hotfix/nom-hotfix      → Corrections urgentes
+```
+
+### Créer et utiliser des branches
+
+#### 1. Créer la branche `develop`
+
+```bash
+# Créer la branche develop depuis main
+git checkout -b develop
+
+# Pousser la branche sur le repository distant
+git push -u origin develop
+```
+
+#### 2. Créer une branche pour une nouvelle fonctionnalité
+
+```bash
+# Se placer sur develop
+git checkout develop
+
+# Créer une nouvelle branche feature
+git checkout -b feature/nom-de-la-feature
+
+# Exemple concret :
+git checkout -b feature/user-authentication
+git checkout -b feature/product-catalog
+```
+
+#### 3. Travailler sur votre branche
+
+```bash
+# Faire vos modifications dans le code...
+
+# Voir les fichiers modifiés
+git status
+
+# Ajouter les fichiers modifiés
+git add .
+
+# Ou ajouter des fichiers spécifiques
+git add backend/src/main/java/...
+git add frontend/src/components/...
+
+# Créer un commit
+git commit -m "Description claire de vos modifications"
+
+# Pousser la branche sur le repository distant
+git push -u origin feature/nom-de-la-feature
+```
+
+#### 4. Fusionner votre branche dans develop
+
+```bash
+# Se placer sur develop
+git checkout develop
+
+# Mettre à jour develop avec les dernières modifications
+git pull origin develop
+
+# Fusionner votre feature
+git merge feature/nom-de-la-feature
+
+# Pousser les modifications
+git push origin develop
+
+# (Optionnel) Supprimer la branche feature si terminée
+git branch -d feature/nom-de-la-feature
+git push origin --delete feature/nom-de-la-feature
+```
+
+#### 5. Mettre main à jour depuis develop
+
+```bash
+# Quand develop est stable et prêt pour la production
+git checkout main
+git merge develop
+git push origin main
+```
+
+### Commandes Git utiles
+
+| Commande | Description |
+|----------|-------------|
+| `git branch` | Voir toutes les branches locales |
+| `git branch -a` | Voir toutes les branches (locales et distantes) |
+| `git checkout nom-branche` | Changer de branche |
+| `git checkout -b nouvelle-branche` | Créer et changer vers une nouvelle branche |
+| `git status` | Voir l'état des fichiers |
+| `git log --oneline --graph --all` | Visualiser l'historique des branches |
+| `git pull origin nom-branche` | Récupérer les modifications distantes |
+| `git push origin nom-branche` | Pousser vos modifications |
+
+### Workflow Git typique pour une nouvelle feature
+
+```bash
+# 1. Partir de develop à jour
+git checkout develop
+git pull origin develop
+
+# 2. Créer votre branche feature
+git checkout -b feature/ma-nouvelle-feature
+
+# 3. Développer et commiter régulièrement
+# ... faire vos modifications ...
+git add .
+git commit -m "Ajout de la fonctionnalité X"
+
+# 4. Pousser votre branche
+git push -u origin feature/ma-nouvelle-feature
+
+# 5. (Sur GitHub/GitLab) Créer une Pull Request vers develop
+
+# 6. Après validation, fusionner dans develop
+git checkout develop
+git pull origin develop
+git merge feature/ma-nouvelle-feature
+git push origin develop
+
+# 7. Supprimer la branche feature
+git branch -d feature/ma-nouvelle-feature
+```
+
+### Bonnes pratiques
+
+- **Commits fréquents** : Faites des commits petits et fréquents avec des messages clairs
+- **Messages de commit** : Utilisez des messages descriptifs (ex: "Ajout du système d'authentification" plutôt que "fix")
+- **Une branche = une fonctionnalité** : Ne mélangez pas plusieurs features dans une même branche
+- **Toujours tester** : Testez votre code avant de merger (voir section "Avant de merger" ci-dessous)
+- **Pull avant Push** : Toujours faire `git pull` avant de `git push` pour éviter les conflits
+
 ## Workflow de développement
 
 ### Première utilisation
@@ -98,17 +257,18 @@ Si ce n'est pas le cas, ouvrez manuellement http://localhost:3000 dans votre nav
 
 ### Développement quotidien
 
-1. **Démarrer le backend** : `cd backend && mvnw.cmd spring-boot:run`
-2. **Démarrer le frontend** : `cd frontend && npm start`
-3. **Modifier le code** :
+1. **Mettre à jour votre branche** : `git pull origin develop`
+2. **Démarrer le backend** : `cd backend && mvnw.cmd spring-boot:run`
+3. **Démarrer le frontend** : `cd frontend && npm start`
+4. **Modifier le code** :
    - Les changements frontend se rechargent automatiquement (hot reload)
    - Les changements backend nécessitent de redémarrer le serveur (Ctrl+C puis relancer)
-4. **Tester régulièrement** :
+5. **Tester régulièrement** :
    - Backend : `mvnw.cmd test`
    - Frontend : `npm test`
-5. **Commit et push** vos changements
+6. **Commit et push** vos changements régulièrement
 
-### Avant de commit
+### Avant de merger une branche
 
 ```bash
 # Backend : vérifier que tout compile et que les tests passent
@@ -118,6 +278,13 @@ mvnw.cmd clean test
 # Frontend : vérifier que les tests passent
 cd ../frontend
 npm test
+
+# Vérifier qu'il n'y a pas de fichiers non suivis
+git status
+
+# Si tout est OK, merger dans develop
+git checkout develop
+git merge feature/votre-branche
 ```
 
 ## Architecture du projet

@@ -1,6 +1,8 @@
 {
   "permissions": {
     "allow": [
+      "Write",
+      "Edit",
       "Bash(mkdir:*)",
       "Bash(dir:*)",
       "Bash(powershell:*)",
@@ -11,7 +13,10 @@
       "Bash(git remote add:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(mvnw.cmd clean compile:*)",
+      "Bash(mvnw.cmd spring-boot:run:*)",
+      "Bash(npm start)"
     ],
     "deny": [],
     "ask": []
