@@ -30,7 +30,7 @@ public class Post {
     private String contenu;
 
     @CreationTimestamp
-    @Column(nullable = false, updatable = false)
+    @Column(name = "date_publication", nullable = false, updatable = false)
     private LocalDateTime date;
 
     @NotNull
@@ -53,7 +53,7 @@ public class Post {
 
     // Constructeurs
     public Post() {
-        this.id = UUID.randomUUID();
+        // L'ID sera généré automatiquement par Hibernate
     }
 
     public Post(String titre, String contenu, Ecole proprietaire) {

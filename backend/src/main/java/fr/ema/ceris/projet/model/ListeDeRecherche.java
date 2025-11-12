@@ -36,7 +36,7 @@ public class ListeDeRecherche {
 
     // Constructeurs
     public ListeDeRecherche() {
-        this.id = UUID.randomUUID();
+        // L'ID sera généré automatiquement par Hibernate
     }
 
     public ListeDeRecherche(List<Ecole> liste) {

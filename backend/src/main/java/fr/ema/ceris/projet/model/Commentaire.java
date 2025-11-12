@@ -32,7 +32,7 @@ public class Commentaire {
     private Utilisateur auteur;
 
     @CreationTimestamp
-    @Column(nullable = false, updatable = false)
+    @Column(name = "date_creation", nullable = false, updatable = false)
     private LocalDateTime date;
 
     // Relation vers le post (peut être null si c'est une réponse à un commentaire)
@@ -53,7 +53,7 @@ public class Commentaire {
 
     // Constructeurs
     public Commentaire() {
-        this.id = UUID.randomUUID();
+        // L'ID sera généré automatiquement par Hibernate
     }
 
     public Commentaire(String contenu, Utilisateur auteur) {

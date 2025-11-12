@@ -41,7 +41,7 @@ public class Statistiques {
 
     // Constructeurs
     public Statistiques() {
-        this.id = UUID.randomUUID();
+        // L'ID sera généré automatiquement par Hibernate
         this.derniereMiseAJour = LocalDateTime.now();
     }
 

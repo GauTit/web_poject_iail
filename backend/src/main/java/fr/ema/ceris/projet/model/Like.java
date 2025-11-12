@@ -27,7 +27,7 @@ public class Like {
     private Utilisateur auteur;
 
     @CreationTimestamp
-    @Column(nullable = false, updatable = false)
+    @Column(name = "date_like", nullable = false, updatable = false)
     private LocalDateTime date;
 
     // Le "name" mentionné dans le diagramme est le username de l'auteur
@@ -44,7 +44,7 @@ public class Like {
 
     // Constructeurs
     public Like() {
-        this.id = UUID.randomUUID();
+        // L'ID sera généré automatiquement par Hibernate
     }
 
     public Like(Utilisateur auteur) {

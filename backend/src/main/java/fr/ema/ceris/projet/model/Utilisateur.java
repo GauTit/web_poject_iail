@@ -41,7 +41,7 @@ public abstract class Utilisateur {
 
     // Constructeurs
     public Utilisateur() {
-        this.id = UUID.randomUUID();
+        // L'ID sera généré automatiquement par Hibernate
     }
 
     public Utilisateur(String username, String email, String password, Role role) {

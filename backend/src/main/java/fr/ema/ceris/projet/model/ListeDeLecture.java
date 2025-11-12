@@ -37,11 +37,10 @@ public class ListeDeLecture {
 
     // Constructeurs
     public ListeDeLecture() {
-        this.id = UUID.randomUUID();
+        // L'ID sera généré automatiquement par Hibernate
     }
 
     public ListeDeLecture(String name, Eleve eleve) {
-        this();
         this.name = name;
         this.eleve = eleve;
     }

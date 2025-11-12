@@ -103,10 +103,7 @@ public class AuthService {
         eleve.setEmail(registerDTO.getEmail());
         eleve.setPassword(passwordEncoder.encode(registerDTO.getPassword()));
 
-        // Créer la liste de lecture pour l'élève
-        ListeDeLecture listeLecture = new ListeDeLecture("Ma liste de lecture", eleve);
-        eleve.setListeLecture(listeLecture);
-
+        // Sauvegarder l'élève
         eleve = eleveRepository.save(eleve);
 
         // Générer le token JWT

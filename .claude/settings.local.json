@@ -16,7 +16,12 @@
       "Bash(git push:*)",
       "Bash(mvnw.cmd clean compile:*)",
       "Bash(mvnw.cmd spring-boot:run:*)",
-      "Bash(npm start)"
+      "Bash(npm start)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(./mvnw.cmd clean compile:*)",
+      "Bash(mysql:*)",
+      "Bash(./mvnw.cmd spring-boot:run)"
     ],
     "deny": [],
     "ask": []

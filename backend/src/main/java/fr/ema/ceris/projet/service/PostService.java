@@ -79,7 +79,7 @@ public class PostService {
      * Récupère tous les posts non archivés avec pagination
      */
     public Page<PostDTO> getAllPosts(Pageable pageable) {
-        Utilisateur currentUser = authService.getCurrentUser();
+        Utilisateur currentUser = getCurrentUserOrNull();
         Page<Post> posts = postRepository.findAllNonArchived(pageable);
         return posts.map(post -> convertToDTO(post, currentUser));
     }
@@ -88,7 +88,7 @@ public class PostService {
      * Récupère tous les posts triés par popularité (nombre de likes)
      */
     public Page<PostDTO> getPostsByPopularity(Pageable pageable) {
-        Utilisateur currentUser = authService.getCurrentUser();
+        Utilisateur currentUser = getCurrentUserOrNull();
         Page<Post> posts = postRepository.findAllOrderByLikesDesc(pageable);
         return posts.map(post -> convertToDTO(post, currentUser));
     }
@@ -176,6 +176,17 @@ public class PostService {
     }
 
     /**
+     * Récupère l'utilisateur connecté ou null si non authentifié
+     */
+    private Utilisateur getCurrentUserOrNull() {
+        try {
+            return authService.getCurrentUser();
+        } catch (Exception e) {
+            return null; // Utilisateur non authentifié
+        }
+    }
+
+    /**
      * Convertit un Post en PostDTO
      */
     private PostDTO convertToDTO(Post post, Utilisateur currentUser) {
@@ -191,8 +202,8 @@ public class PostService {
         dto.setNombreCommentaires(post.getCommentaires().size());
         dto.setNombreLikes(post.getLikes().size());
 
-        // Vérifier si l'utilisateur actuel a liké ce post
-        boolean isLiked = likeRepository.existsByAuteurAndPost(currentUser, post);
+        // Vérifier si l'utilisateur actuel a liké ce post (si authentifié)
+        boolean isLiked = currentUser != null && likeRepository.existsByAuteurAndPost(currentUser, post);
         dto.setLikedByCurrentUser(isLiked);
 
         return dto;

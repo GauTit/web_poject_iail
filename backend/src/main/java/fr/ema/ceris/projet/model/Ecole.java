@@ -21,6 +21,7 @@ public class Ecole extends Utilisateur {
     private String adresse;
 
     @Min(value = 0, message = "Le rang doit être positif")
+    @Column(name = "`range`")
     private int range;
 
     @ElementCollection
